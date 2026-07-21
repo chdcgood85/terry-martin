@@ -1,20 +1,41 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { profile } from "@/content/profile";
 
+const industryPanels = [
+  {
+    label: "Healthcare",
+    caption: "HIPAA-ready clinical platforms",
+    image: "/hero/hero-healthcare.jpg",
+    skills: ["Next.js", "React", "AWS", "HIPAA"],
+    className: "md:-rotate-2 md:translate-x-2",
+  },
+  {
+    label: "Financial Services",
+    caption: "Private equity analytics & reporting",
+    image: "/hero/hero-finance.jpg",
+    skills: ["React", "TypeScript", "Kafka", "RBAC"],
+    className: "md:rotate-2 md:-translate-x-2 md:mt-[-2.5rem]",
+  },
+] as const;
+
 export function Hero() {
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden atmosphere noise">
-      <div className="section-pad container-wide relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-28 md:justify-center md:pb-24 md:pt-32">
+      <div className="section-pad container-wide relative z-10 grid min-h-[100svh] items-end gap-12 pb-16 pt-28 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-10 md:pb-24 md:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl"
+          className="max-w-2xl"
         >
-          <h1 className="text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
+          <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-subtle">
+            Healthcare · Financial Services · SaaS
+          </p>
+          <h1 className="mt-3 text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
             {profile.name}
           </h1>
           <p className="mt-4 text-[clamp(1.125rem,2.4vw,1.5rem)] font-medium tracking-tight text-foreground/90">
@@ -22,9 +43,27 @@ export function Hero() {
             <span className="text-subtle"> · </span>
             {profile.tagline}
           </p>
-          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted md:text-lg">
+          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted md:text-lg">
             {profile.headline}
           </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {[
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Node.js",
+              "C# / .NET",
+              "AWS",
+              "Terraform",
+            ].map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-border bg-white/70 px-3 py-1.5 text-[12px] font-medium text-foreground/80 backdrop-blur-sm"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/#work"
@@ -45,34 +84,56 @@ export function Hero() {
             {profile.openTo}
           </p>
         </motion.div>
-      </div>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] z-0 md:left-[48%] md:top-[18%] md:right-[-8%]"
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full w-full"
-        >
-          <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-br from-white/50 via-[#c9d8ea]/35 to-[#9eb6d4]/25 blur-0 md:rounded-[4rem]" />
-          <div className="absolute inset-[8%] rounded-[2.5rem] border border-white/50 bg-white/30 shadow-[0_40px_80px_-40px_rgba(29,29,31,0.35)] backdrop-blur-md md:inset-[12%] md:rounded-[3rem]">
-            <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-              <div className="absolute -right-10 top-10 h-40 w-40 rounded-full bg-[#7aa2d4]/40 blur-2xl" />
-              <div className="absolute bottom-8 left-8 h-32 w-32 rounded-full bg-white/70 blur-xl" />
-              <div className="absolute left-[12%] top-[22%] right-[12%] h-[58%] rounded-3xl bg-gradient-to-b from-white/80 to-white/40 shadow-inner" />
-              <div className="absolute left-[18%] top-[32%] h-2 w-[28%] rounded-full bg-foreground/10" />
-              <div className="absolute left-[18%] top-[40%] h-2 w-[42%] rounded-full bg-foreground/8" />
-              <div className="absolute left-[18%] top-[52%] right-[18%] grid grid-cols-3 gap-3">
-                <div className="h-16 rounded-2xl bg-[#dce7f4]/90" />
-                <div className="h-16 rounded-2xl bg-[#c5d6ea]/90" />
-                <div className="h-16 rounded-2xl bg-[#b3c9e3]/90" />
-              </div>
-            </div>
+        <div className="relative mx-auto w-full max-w-xl md:max-w-none md:justify-self-end">
+          <div className="grid gap-5 md:gap-6">
+            {industryPanels.map((panel, index) => (
+              <motion.figure
+                key={panel.label}
+                initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.12 + index * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`group ${panel.className}`}
+              >
+                <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/55 shadow-[0_24px_60px_-32px_rgba(29,29,31,0.45)] backdrop-blur-md md:rounded-[2rem]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={panel.image}
+                      alt={`${panel.label} platform preview`}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 34rem"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      priority={index === 0}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                    <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-white/85">
+                        {panel.label}
+                      </p>
+                      <p className="mt-1 text-[15px] font-semibold tracking-tight text-white md:text-[16px]">
+                        {panel.caption}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {panel.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-full bg-white/18 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </figcaption>
+                  </div>
+                </div>
+              </motion.figure>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
